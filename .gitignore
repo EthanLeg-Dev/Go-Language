@@ -25,6 +25,7 @@ dist-ssr
 
 # Custom files
 .env
-__pycache__
+.venv/
+__pycache__/
 *.pyc
 *.pyo
