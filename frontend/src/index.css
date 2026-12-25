@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+/* ========================================
+   GOLDEN LUXURY — LIGHT MODE
+   ======================================== */
+
+:root {
+  /* Backgrounds */
+  --bg: #FAF8F2;
+  --surface: #FFFFFF;
+  --code-bg: #F5F0E6;
+  --social-bg: rgba(245, 230, 190, 0.4);
+
+  /* Text colors */
+  --text: #29251D;
+  --text-muted: #827764;
+
+  /* Golden colors */
+  --primary: #A16207;
+  --primary-hover: #854D0E;
+  --primary-foreground: #FFFFFF;
+  --accent: #CA8A04;
+  --secondary: #F5E6BE;
+
+  /* Borders and accents */
+  --border: #E4DCCB;
+  --accent-bg: rgba(202, 138, 4, 0.10);
+  --accent-border: rgba(202, 138, 4, 0.40);
+
+  /* Shadows */
+  --shadow:
+    rgba(101, 76, 35, 0.08) 0 10px 15px -3px,
+    rgba(101, 76, 35, 0.04) 0 4px 6px -2px;
+
+  /* Typography */
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+
+  color-scheme: light;
+  color: var(--text);
+  background: var(--bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+/* ========================================
+   GOLDEN LUXURY — DARK MODE
+   ======================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg: #10100E;
+    --surface: #1D1C17;
+    --code-bg: #25231C;
+    --social-bg: rgba(58, 48, 32, 0.5);
+
+    --text: #F5F0E6;
+    --text-muted: #ADA28E;
+
+    --primary: #D4A853;
+    --primary-hover: #EBCB80;
+    --primary-foreground: #10100E;
+    --accent: #EBCB80;
+    --secondary: #3A3020;
+
+    --border: #39352B;
+    --accent-bg: rgba(212, 168, 83, 0.12);
+    --accent-border: rgba(212, 168, 83, 0.40);
+
+    --shadow:
+      rgba(0, 0, 0, 0.40) 0 10px 15px -3px,
+      rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+}
+
+/* ========================================
+   MANUAL DARK MODE
+   ======================================== */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #10100E;
+  --surface: #1D1C17;
+  --code-bg: #25231C;
+  --social-bg: rgba(58, 48, 32, 0.5);
+
+  --text: #F5F0E6;
+  --text-muted: #ADA28E;
+
+  --primary: #D4A853;
+  --primary-hover: #EBCB80;
+  --primary-foreground: #10100E;
+  --accent: #EBCB80;
+  --secondary: #3A3020;
+
+  --border: #39352B;
+  --accent-bg: rgba(212, 168, 83, 0.12);
+  --accent-border: rgba(212, 168, 83, 0.40);
+
+  --shadow:
+    rgba(0, 0, 0, 0.40) 0 10px 15px -3px,
+    rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+}
+
+/* ========================================
+   TAILWIND CSS V4 — THEME TOKENS
+   ======================================== */
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-bg);
+
+  --color-border: var(--border);
+  --color-code: var(--code-bg);
+  --color-social: var(--social-bg);
+
+  --shadow-luxury: var(--shadow);
+}
+
+/* ========================================
+   GLOBAL LAYOUT
+   ======================================== */
+
+#root {
+  max-width: 100%;
+  text-align: center;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* ========================================
+   TYPOGRAPHY
+   ======================================== */
+
+h1,
+h2 {
+  font-family: var(--heading);
+  color: var(--text);
+}
+
+h1 {
+  font-size: 30px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+
+  @media (max-width: 1024px) {
+    font-size: 25px;
+  }
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  margin: 0 0 8px;
+
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+
+/* ========================================
+   INTERACTIONS
+   ======================================== */
+
+::selection {
+  background: var(--secondary);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: var(--primary);
+}
+
+a:hover {
+  color: var(--primary-hover);
+}
