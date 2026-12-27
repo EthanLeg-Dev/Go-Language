@@ -103,7 +103,7 @@ function LanguagesList({ refreshKey }: LanguageListProps) {
     }
 
     return (
-        <div>
+        <div className="flex flex-col h-100 w-full sm:w-fit">
             <h2>Languages</h2>
             {isLoading && (
                 <p>Loading languages...</p>
@@ -119,14 +119,19 @@ function LanguagesList({ refreshKey }: LanguageListProps) {
                 languages.length === 0 ? (
                     <p>No languages found.</p>
                 ) : (
-                    <ul className="flex flex-col gap-2">
+                    <ul className="flex flex-col gap-2 p-2 border border-border rounded-sm overflow-y-auto">
                         {languages.map(language => (
-                            <li key={language.id} className="flex justify-between items-center p-2 bg-white/10 rounded-sm">
-                                <span className="flex justify-center self-center items-center w-5 h-5 mx-1 text-black text-xs font-bold bg-blue-200 rounded-full">#{language.id}</span>
-                                <span className="mx-1">{language.name}</span>
-                                <span className="px-1 bg-slate-500/50 rounded-sm">{language.code}</span>
-                                <button type="submit" onClick={() => handleDelete(language.id)} disabled={deletingId !== null} aria-label={`Delete ${language.name}`} className="ml-3 px-1 text-red-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">{deletingId === language.id ? "..." : "X"}</button>
-                            </li>
+                            <div>
+                                <li key={language.id} className="flex justify-between items-center p-2 rounded-sm">
+                                    <span className="w-fit h-fit px-1 mx-1 text-black text-xs font-bold bg-accent rounded-full">#{language.id}</span>
+                                    <span className="mx-1">{language.name}</span>
+                                    <span className="px-1 bg-slate-500/50 rounded-sm">{language.code}</span>
+                                    <button type="submit" onClick={() => handleDelete(language.id)} disabled={deletingId !== null} aria-label={`Delete ${language.name}`} className="ml-3 px-1 text-red-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                                        {deletingId === language.id ? "..." : "X"}
+                                    </button>
+                                </li>
+                                <hr className="border-none h-px bg-border " />
+                            </div>
                         ))}
                     </ul>
                 )
