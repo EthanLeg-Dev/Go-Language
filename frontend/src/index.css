@@ -220,3 +220,14 @@ a {
 a:hover {
   color: var(--primary-hover);
 }
+
+.body {
+  flex: 1;
+  margin-top: calc(var(--spacing)*2);
+  margin-bottom: calc(var(--spacing)*3);
+  background-color: var(--surface);
+  width: 95%;
+  border-radius: var(--radius-md);
+  border-width: 1px;
+  border-color: var(--border);
+}
