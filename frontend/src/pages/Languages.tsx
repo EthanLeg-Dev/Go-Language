@@ -10,9 +10,11 @@ function Languages() {
     }
 
     return (
-        <div className="body">
-            <CreateLanguageForm onLanguageCreated={refreshLanguages} />
-            <LanguagesList refreshKey={refreshKey} />
+        <div className="body justify-center sm:justify-start">
+            <div className="flex flex-col sm:flex-row w-full sm:w-fit items-center m-5">
+                <LanguagesList refreshKey={refreshKey} />
+                <CreateLanguageForm onLanguageCreated={refreshLanguages} />
+            </div>
         </div>
     )
 }
