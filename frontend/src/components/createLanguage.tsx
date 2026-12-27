@@ -69,13 +69,13 @@ function CreateLanguageForm({ onLanguageCreated }: CreateLanguageProps) {
     }
 
     return (
-        <div className="flex gap-10 px-3 py-2 m-2 bg-white/10 rounded-sm">
+        <div className="flex gap-10 px-3 py-2 m-2 bg-surface border border-border rounded-sm">
             <form onSubmit={handleSubmit} className="flex flex-col gap-1 text-left justify-between">
                 <h1>Create Language</h1>
                 <label>Language Name</label>
-                <input type="text" name="languagename" placeholder="Language" required className="text-black bg-white px-2 rounded-sm" />
+                <input type="text" name="languagename" placeholder="Language" required className="text-text bg-surface px-2 rounded-sm border border-border" />
                 <label>Language Code</label>
-                <input type="text" name="languagecode" placeholder="fr, en..." required minLength={2} maxLength={2} pattern="[a-z]{2}" className="text-black bg-white px-2 rounded-sm" />
+                <input type="text" name="languagecode" placeholder="fr, en..." required minLength={2} maxLength={2} pattern="[a-z]{2}" className="text-text bg-surface px-2 rounded-sm border border-border" />
                 <button type="submit" disabled={isLoading} className="px-3 py-1 my-1 bg-blue-400 rounded-sm hover:bg-blue-500 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                     {isLoading ? "Creating..." : "Create language"}
                 </button>
