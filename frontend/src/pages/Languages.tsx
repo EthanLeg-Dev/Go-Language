@@ -10,7 +10,7 @@ function Languages() {
     }
 
     return (
-        <div className="flex">
+        <div className="body">
             <CreateLanguageForm onLanguageCreated={refreshLanguages} />
             <LanguagesList refreshKey={refreshKey} />
         </div>
