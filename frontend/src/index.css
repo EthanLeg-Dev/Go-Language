@@ -222,6 +222,7 @@ a:hover {
 }
 
 .body {
+  display: flex;
   flex: 1;
   margin-top: calc(var(--spacing)*2);
   margin-bottom: calc(var(--spacing)*3);
