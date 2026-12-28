@@ -103,46 +103,88 @@ function LanguagesList({ refreshKey }: LanguageListProps) {
     }
 
     return (
-        <div className="flex flex-col h-100 w-full sm:w-fit">
-            <h2>Languages</h2>
+        <section className="flex flex-col min-w-0 min-h-0 overflow-hidden bg-surface border border-border rounded-xl">
+            {/* List header */}
+            <div className="flex items-center justify-between gap-3 p-5 shrink-0 border-b border-border">
+                <h2 className="text-lg font-semibold">
+                    My Languages
+                </h2>
+
+                {!isLoading && !error && (
+                    <span className="px-2.5 py-1 text-xs font-medium bg-primary/10 text-primary rounded-full">
+                        {languages.length} language(s)
+                    </span>
+                )}
+
+            </div>
+
+            {/* Loading state */}
             {isLoading && (
-                <p>Loading languages...</p>
+                <p className="p-6 text-sm text-text/60 text-center">
+                    Loading languages...
+                </p>
             )}
 
+            {/* Error state */}
             {error && (
-                <p className="text-red-500">
+                <p className="p-5 text-sm text-red-500">
                     {error}
                 </p>
             )}
 
+            {/* Languages list */}
             {!isLoading && !error && (
                 languages.length === 0 ? (
-                    <p>No languages found.</p>
+                    <div className="flex flex-col items-center justify-center gap-2 p-10">
+                        <p className="font-medium">
+                            No languages yet.
+                        </p>
+
+                        <p className="text-sm text-text/60 text-center">
+                            Create your first language to get started.
+                        </p>
+
+                    </div>
                 ) : (
-                    <ul className="flex flex-col gap-2 p-2 border border-border rounded-sm overflow-y-auto">
+                    <ul className="flex flex-col flex-1 min-h-0 max-h-[45dvh] lg:max-h-none overflow-y-auto divide-y divide-border px-5">
                         {languages.map(language => (
-                            <div>
-                                <li key={language.id} className="flex justify-between items-center p-2 rounded-sm">
-                                    <span className="w-fit h-fit px-1 mx-1 text-black text-xs font-bold bg-accent rounded-full">#{language.id}</span>
-                                    <span className="mx-1">{language.name}</span>
-                                    <span className="px-1 bg-slate-500/50 rounded-sm">{language.code}</span>
-                                    <button type="submit" onClick={() => handleDelete(language.id)} disabled={deletingId !== null} aria-label={`Delete ${language.name}`} className="ml-3 px-1 text-red-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
-                                        {deletingId === language.id ? "..." : "X"}
-                                    </button>
-                                </li>
-                                <hr className="border-none h-px bg-border " />
-                            </div>
+                            <li key={language.id} className="group flex items-center gap-3 py-4 shrink-0">
+                                {/* Language code */}
+                                <span className="flex items-center justify-center shrink-0 size-11 rounded-lg bg-primary/10 text-primary text-sm font-semibold uppercase">
+                                    {language.code}
+                                </span>
+
+                                {/* Language infos */}
+                                <div className="flex-1 min-w-0">
+                                    <p className="font-medium wrap-break-word">
+                                        {language.name}
+                                    </p>
+
+                                    <p className="text-xs text-text/50">
+                                        #{language.id}
+                                    </p>
+
+                                </div>
+
+                                {/* Delete button */}
+                                <button type="button" onClick={() => handleDelete(language.id)} disabled={deletingId !== null} aria-label={`Delete ${language.name}`} className="size-9 shrink-0 rounded-lg text-text/50 text-xl hover:text-red-500 hover:bg-red-500/10 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                                    {deletingId === language.id ? "..." : "x"}
+                                </button>
+                            </li>
                         ))}
                     </ul>
                 )
             )}
+
+            {/* Delete error */}
             {deleteError && (
-                <p role="alert" className="text-red-500">
+                <p role="alert" className="p-4 text-sm text-red-500 border-t border-border bg-red-500/5">
                     {deleteError}
                 </p>
             )}
-        </div>
-    )
+
+        </section>
+    );
 }
 
 export default LanguagesList;
