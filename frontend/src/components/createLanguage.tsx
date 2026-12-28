@@ -69,24 +69,84 @@ function CreateLanguageForm({ onLanguageCreated }: CreateLanguageProps) {
     }
 
     return (
-        <div className="flex gap-10 w-fit h-fit p-5 m-3 bg-surface border border-border rounded-sm">
-            <form onSubmit={handleSubmit} className="flex flex-col grow justify-between gap-2 text-left">
-                <h1>Create Language</h1>
-                <label>Language Name</label>
-                <input type="text" name="languagename" placeholder="Language" required className="text-text bg-surface px-2 rounded-sm border border-border" />
-                <label>Language Code</label>
-                <input type="text" name="languagecode" placeholder="fr, en..." required minLength={2} maxLength={2} pattern="[a-z]{2}" className="text-text bg-surface px-2 rounded-sm border border-border" />
-                <button type="submit" disabled={isLoading} className="px-3 py-1 mt-3 bg-blue-400 rounded-sm hover:bg-blue-500 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+        <section className="flex flex-col gap-5 p-5 w-full self-start bg-surface border border-border rounded-xl lg:max-h-full lg:overflow-y-auto">
+            {/* Form Header */}
+            <div>
+                <h2 className="text-lg font-semibold">
+                    Add a language
+                </h2>
+
+                <p className="mt-1 text-sm text-text/60">
+                    Add a new language to your learning library.
+                </p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                {/* Language name */}
+                <div className="flex flex-col gap-1.5">
+                    <label htmlFor="languagename" className="text-sm font-medium">
+                        Language name
+                    </label>
+                    <input
+                        id="languagename"
+                        type="text"
+                        name="languagename"
+                        placeholder="e.g. French"
+                        required
+                        maxLength={80}
+                        className="w-full px-3 py-2.5 text-sm text-text bg-surface border border-border rounded-lg outline-none transition-colors placeholder:text-text/40 focus:border-primary"
+                    />
+
+                </div>
+
+                {/* Language code */}
+                <div className="flex flex-col gap-1.5">
+                    <label htmlFor="languagecode" className="text-sm font-medium">
+                        Language code
+                    </label>
+                    <input
+                        id="languagecode"
+                        type="text"
+                        name="languagecode"
+                        placeholder="e.g. fr"
+                        required
+                        minLength={2}
+                        maxLength={2}
+                        pattern="[a-z]{2}"
+                        autoCapitalize="none"
+                        autoCorrect="off"
+                        spellCheck={false}
+                        className="w-full px-3 py-2.5 text-sm text-text bg-surface border border-border rounded-lg outline-none transition-colors placeholder:text-text/40 focus:border-primary"
+                    />
+                    <p className="text-xs text-text/50">
+                        Two-letter language code.
+                    </p>
+
+                </div>
+
+                {/* Submit button */}
+                <button
+                    type="submit"
+                    disabled={isLoading}
+                    className="w-full px-4 py-2.5 mt-1 bg-blue-400 hover:bg-blue-500 text-white text-sm font-medium rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                >
                     {isLoading ? "Creating..." : "Create language"}
                 </button>
+
+                {/* Feedback */}
                 {feedback && (
-                    <p role="status" className={feedback.type === "success" ? "text-green-500" : "text-red-500"}>
+                    <p role="status" className={`p-3 text-sm rounded-lg ${feedback.type === "success"
+                        ? "text-green-500"
+                        : "text-red-500"
+                        }`}
+                    >
                         {feedback.message}
                     </p>
                 )}
+
             </form>
-        </div>
-    )
+        </section>
+    );
 }
 
 export default CreateLanguageForm;
